@@ -1,54 +1,72 @@
-# project-inventory-app
+# Project Inventory App
 
-This template should help get you started developing with Vue 3 in Vite.
+Ez a Vue 3 + Vite + TypeScript alapú alkalmazás projektkezelési nyilvántartást tartalmaz. A felhasználók új projekteket vehetnek fel, szerkeszthetik őket, kereshetnek közöttük, és a projektek lokálisan, böngészőben tárolódnak.
 
-## Recommended IDE Setup
+## Főbb funkciók
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- új projekt hozzáadása
+- projekt szerkesztése modalban
+- projekt törlése
+- keresés név alapján
+- LocalStorage-alapú mentés
+- Pinia store használata az állapotkezeléshez
+- Bootstrap alapú reszponzív felület
 
-## Recommended Browser Setup
+## Technológiák
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+- Vue 3
+- Vite
+- TypeScript
+- Pinia
+- Vue Router
+- Bootstrap
+- Vitest + Vue Test Utils
 
-## Type Support for `.vue` Imports in TS
+## Projekt struktúra
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+```text
+src/
+  components/        # újrafelhasználható Vue komponensek
+  composables/       # közös logika (szűrés, toast, validáció)
+  router/            # router konfiguráció
+  service/           # LocalStorage alapú adatkezelés
+  stores/            # Pinia store-ok
+  utils/             # segédfüggvények
+  __tests__/         # unit tesztek
+  App.vue            # alkalmazás fő komponense
+  main.ts            # belépési pont
+```
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Telepítés
 
 ```sh
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+## Fejlesztés indítása
 
 ```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+## Build
 
 ```sh
 npm run build
 ```
 
-### Run Unit Tests with [Vitest](https://vitest.dev/)
+## Tesztek futtatása
 
 ```sh
 npm run test:unit
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## Lint
 
 ```sh
 npm run lint
 ```
+
+## Adatmentés
+
+A projektek a böngésző LocalStorage-jában kerülnek tárolásra, ezért az adatok a böngésző újratöltése után is megmaradnak.

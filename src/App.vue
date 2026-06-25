@@ -1,11 +1,31 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import NavBar from './components/NavBar.vue'
+import { useToast } from './composables/useToast'
+
+const { toasts } = useToast()
+</script>
 
 <template>
-  <h1>You did it!</h1>
-  <p>
-    Visit <a href="https://vuejs.org/" target="_blank" rel="noopener">vuejs.org</a> to read the
-    documentation
-  </p>
+  <div class="container py-3 py-md-4">
+    <NavBar />
+    <router-view />
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-2 p-md-3">
+      <div
+        v-for="toast in toasts"
+        :key="toast.id"
+        class="toast show"
+        :class="toast.type === 'success' ? 'bg-success text-white' : 'bg-danger text-white'"
+      >
+        <div class="toast-body">{{ toast.message }}</div>
+      </div>
+    </div>
+  </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+.container {
+  max-width: 960px;
+  width: 100%;
+}
+</style>
